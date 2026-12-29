@@ -10,7 +10,7 @@ weight: 1
 slug: "cpp-lock-stuff-part1"
 ---
 
-# 为什么需要锁
+## 为什么需要锁
 ~~（此锁非彼锁）~~ 在多线程编程中，非常容易遇到一种冲突：假如多个线程想要同时访问同一个变量，究竟是谁先谁后呢？这可不是一个小问题，让我们看看下面这份代码。
 ```cpp
 #include <bits/stdc++.h>
@@ -59,8 +59,8 @@ chickiehu@Chickiehu-DESK:~/DEV/lock$ ./test1
 ![](lost-update.svg)
 如图所示，`count_`并没有按照我们的预期更新。为了解决这个问题，一种非常简单的想法就是让每个线程的操作结束之后，再允许下一个线程开始它的操作。**锁**就是为此而生的。
 
-# 怎么锁上
-## `std::mutex`
+## 怎么锁上
+### `std::mutex`
 这是C++11中正式引入的基本的互斥锁，它通过调用对应平台提供的多线程API（例如Linux的`futex`和Win32的`CreateMutex`），提供一个统一的实现。
 
 `mutex`是mutual exclusion（互斥）的缩写，它的功能也正如名字所示，在不同线程之间制造互斥。同一时间同一个mutex只能被一个线程所持有，这通过`lock()`和`unlock()`实现。让我们对test1的代码进行改造，来看看如何使用。
@@ -115,7 +115,7 @@ chickiehu@Chickiehu-DESK:~/DEV/lock$ ./test2
 10000000
 ```
 
-## `std::atomic<T>`
+### `std::atomic<T>`
 
 不难注意到，我们上面的操作是让`count_`自增的三步操作——从Cache中读取、+1、存回Cache——打包成一个不可拆分的整体，和原子有点像（虽然原子可以再拆分但是这些并不重要）
 
