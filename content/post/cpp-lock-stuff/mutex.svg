@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 730 550" width="730" height="550" role="img" aria-label="互斥锁与两次自增">
+<style>text{font:700 22px "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;text-anchor:middle;fill:#193047}</style>
+<rect width="730" height="550" rx="22" fill="#f7f9fc"/>
+<text x="173" y="40" style="fill:#2257af">线程 A</text>
+<text x="385" y="40" style="fill:#006e65">线程 B</text>
+<text x="612" y="40">共享值 count_</text>
+<path d="M44 82V500m-6-8 6 9 6-9M612 82V502" stroke="#bdcad9" stroke-width="2" fill="none"/>
+<path d="M173 82V292" stroke="#346aca" stroke-width="3"/>
+<path d="M385 362V502" stroke="#008377" stroke-width="3"/>
+<rect x="299" y="180" width="172" height="147" rx="11" fill="#ffebd9" stroke="#ce762d" stroke-dasharray="6 5"/>
+<text x="385" y="261" style="fill:#a73c12">阻塞</text>
+<path d="M259 292H276V362H291" fill="none" stroke="#536880" stroke-width="2"/>
+<path d="M299 362l-12 -7v14z" fill="#536880"/>
+<g transform="translate(0 82)">
+
+<rect x="87" y="-23" width="172" height="46" rx="11" fill="#dceaff"/>
+<text x="173" y="8">mtx.lock()</text>
+<circle cx="612" r="24" fill="#e6ebf2"/>
+<text x="612" y="8">0</text></g>
+<g transform="translate(0 152)">
+
+<rect x="299" y="-23" width="172" height="46" rx="11" fill="#ccf3ea"/>
+<text x="385" y="8">mtx.lock()</text>
+<circle cx="612" r="24" fill="#e6ebf2"/>
+<text x="612" y="8">0</text></g>
+<g transform="translate(0 222)">
+<path d="M259 0H577" stroke="#346aca" stroke-width="2" stroke-dasharray="30 192 108"/>
+<path d="M588 0l-12 -7v14z" fill="#346aca"/>
+<rect x="87" y="-23" width="172" height="46" rx="11" fill="#dceaff"/>
+<text x="173" y="8">count_++</text>
+<circle cx="612" r="24" fill="#dceaff"/>
+<text x="612" y="8">1</text></g>
+<g transform="translate(0 292)">
+
+<rect x="87" y="-23" width="172" height="46" rx="11" fill="#dceaff"/>
+<text x="173" y="8">mtx.unlock()</text>
+<circle cx="612" r="24" fill="#e6ebf2"/>
+<text x="612" y="8">1</text></g>
+<g transform="translate(0 362)">
+
+<rect x="299" y="-23" width="172" height="46" rx="11" fill="#ccf3ea"/>
+<text x="385" y="8">获得锁</text>
+<circle cx="612" r="24" fill="#e6ebf2"/>
+<text x="612" y="8">1</text></g>
+<g transform="translate(0 432)">
+<path d="M471 0H577" stroke="#008377" stroke-width="2" />
+<path d="M588 0l-12 -7v14z" fill="#008377"/>
+<rect x="299" y="-23" width="172" height="46" rx="11" fill="#ccf3ea"/>
+<text x="385" y="8">count_++</text>
+<circle cx="612" r="24" fill="#ccf3ea"/>
+<text x="612" y="8">2</text></g>
+<g transform="translate(0 502)">
+
+<rect x="299" y="-23" width="172" height="46" rx="11" fill="#ccf3ea"/>
+<text x="385" y="8">mtx.unlock()</text>
+<circle cx="612" r="24" fill="#e6ebf2"/>
+<text x="612" y="8">2</text></g>
+</svg>

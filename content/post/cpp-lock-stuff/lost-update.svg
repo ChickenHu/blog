@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 95 730 460" width="730" height="460" role="img" aria-labelledby="title desc">
+<title id="title">两次自增，为什么只加了 1？</title>
+<desc id="desc">线程 A 和 B 都在首次写回前读到 0，各自算出 1。A 写回后，B 仍写回 1，导致一次更新丢失。</desc>
+<style>text{font:22px "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;text-anchor:middle;fill:#193047}.bold{font-weight:700}.small{font-size:18px;fill:#52677a}.big{font-size:29px;font-weight:700}.warn{fill:#a73c12;font-weight:700}</style>
+<rect y="95" width="730" height="460" rx="22" fill="#f7f9fc"/>
+<text x="173" y="135" class="bold" style="fill:#2257af">线程 A</text>
+<text x="385" y="135" class="bold" style="fill:#006e65">线程 B</text>
+<text x="612" y="135" class="bold">共享值 count_</text>
+<path d="M44 173V515m-6-8 6 9 6-9M173 177V437M385 242V502M612 177V507" stroke="#bdcad9" stroke-width="2" fill="none"/>
+<g transform="translate(0 177)">
+<path d="M259 0H586" stroke="#346aca" stroke-width="2" />
+<path d="M259 0l12 -7v14z" fill="#346aca"/>
+<rect x="87" y="-23" width="172" height="46" rx="11" fill="#dceaff"/>
+<text x="173" y="8" class="bold">读取 0</text>
+<circle cx="612" r="24" fill="#e6ebf2"/>
+<text x="612" y="8" class="bold">0</text>
+</g>
+<g transform="translate(0 242)">
+<path d="M471 0H586" stroke="#008377" stroke-width="2" />
+<path d="M471 0l12 -7v14z" fill="#008377"/>
+<rect x="299" y="-23" width="172" height="46" rx="11" fill="#ccf3ea"/>
+<text x="385" y="8" class="bold">读取 0</text>
+<circle cx="612" r="24" fill="#e6ebf2"/>
+<text x="612" y="8" class="bold">0</text>
+</g>
+<g transform="translate(0 307)">
+<path d="M259 0H586" stroke="#346aca" stroke-width="2" visibility="hidden"/>
+
+<rect x="87" y="-23" width="172" height="46" rx="11" fill="#dceaff"/>
+<text x="173" y="8" class="bold">0 + 1 = 1</text>
+<circle cx="612" r="24" fill="#e6ebf2"/>
+<text x="612" y="8" class="bold">0</text>
+</g>
+<g transform="translate(0 372)">
+<path d="M471 0H586" stroke="#008377" stroke-width="2" visibility="hidden"/>
+
+<rect x="299" y="-23" width="172" height="46" rx="11" fill="#ccf3ea"/>
+<text x="385" y="8" class="bold">0 + 1 = 1</text>
+<circle cx="612" r="24" fill="#e6ebf2"/>
+<text x="612" y="8" class="bold">0</text>
+</g>
+<g transform="translate(0 437)">
+<path d="M259 0H586" stroke="#346aca" stroke-width="2" />
+<path d="M586 0l-12 -7v14z" fill="#346aca"/>
+<rect x="87" y="-23" width="172" height="46" rx="11" fill="#dceaff"/>
+<text x="173" y="8" class="bold">写回 1</text>
+<circle cx="612" r="24" fill="#cbd9ed"/>
+<text x="612" y="8" class="bold">1</text>
+</g>
+<g transform="translate(0 502)">
+<path d="M471 0H586" stroke="#008377" stroke-width="2" />
+<path d="M586 0l-12 -7v14z" fill="#008377"/>
+<rect x="299" y="-23" width="172" height="46" rx="11" fill="#ccf3ea"/>
+<text x="385" y="8" class="bold">写回 1</text>
+<circle cx="612" r="24" fill="#ffdfbf"/>
+<text x="612" y="8" class="warn">1</text>
+</g>
+</svg>
